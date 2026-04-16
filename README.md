@@ -1,35 +1,47 @@
-# STEM Teacher Scraper
+# STEM Teacher Scraper CLI
 
-An autonomous tool to gather STEM teacher details from school websites.
+A production-grade autonomous tool built with Bun, TypeScript, and Playwright to gather STEM teacher details from school websites.
 
 ## Features
-- Automatically discovers "Staff Directory" pages.
-- Extracts Name, Email, Role/Subject using AI (HackClub AI).
-- Identifies STEM-related subjects (Science, Math, Tech, Engineering).
-- Enriches data with school mailing address.
-- Exports to CSV.
-
-## Requirements
-- Python 3.10+
-- Playwright
-- HackClub AI API Key
+- **Autonomous Discovery**: Uses heuristics and AI to locate staff directories and department pages.
+- **Deep Extraction**: Leverages Playwright to handle JS-heavy sites and lazy-loading.
+- **AI-Powered**: Uses HackClub AI (Qwen-3 32B) to intelligently parse teacher names, emails, and roles from raw text.
+- **STEM Filtering**: Automatically identifies and focuses on Science, Technology, Engineering, and Math educators.
+- **Incremental Saving**: Saves results to CSV school-by-school to prevent data loss.
 
 ## Installation
+
+Ensure you have [Bun](https://bun.sh) installed.
+
 \`\`\`bash
-pip install -r requirements.txt
-playwright install chromium
+bun install
+npx playwright install chromium
+\`\`\`
+
+## Configuration
+
+Set your HackClub AI API key as an environment variable:
+
+\`\`\`bash
+export HACKCLUB_AI_KEY=your_key_here
 \`\`\`
 
 ## Usage
+
+Run the tool by providing school website URLs:
+
 \`\`\`bash
-python3 main.py <school_url1> <school_url2> ...
+bun start https://tjhsst.fcps.edu/ https://www.bxscience.edu/
 \`\`\`
 
-The results will be saved to \`stem_teachers.csv\`.
+Options:
+- \`-o, --output <file>\`: Specify output CSV file (default: \`stem_teachers.csv\`)
 
-## How it works
-1. **Discovery**: Navigates to the home page and uses heuristics/AI to find directory or staff links.
-2. **Extraction**: Uses Playwright to load pages (handling JS/lazy-loading) and extracts text content.
-3. **AI Analysis**: Sends text chunks to HackClub AI (Qwen-3 32B) to identify STEM teachers and their details.
-4. **Deduplication**: Aggregates results from multiple potential directory pages and deduplicates by name.
-5. **Enrichment**: Extracts the school's physical address from home page footers.
+## Build
+
+To build a standalone binary:
+
+\`\`\`bash
+bun run build
+./stem-scraper https://example-school.edu
+\`\`\`
